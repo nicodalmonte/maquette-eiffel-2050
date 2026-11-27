@@ -374,13 +374,6 @@ export const rechercheRoom = {
   hotspotPos: { x: 0, y: 17.2, z: 3 },
   kicker: "Bâtiment Eiffel · Plateau de recherche · Scénario 2050",
   title: "Laboratoire interdisciplinaire — quatre pôles, une table commune",
-  legend: [
-    { color: "#f0a63e", label: "Énergie & climat" },
-    { color: "#e11d48", label: "Santé & vivant" },
-    { color: "#a78bfa", label: "IA & données" },
-    { color: "#0ea5e9", label: "Matériaux" },
-    { color: "#f5d98a", label: "Plateau commun" }
-  ],
   camPos: { x: 0 + 21.5, y: 16.0, z: 14 + 26.5 },
   lookAt: { x: 0 - 0.2, y: 0.6, z: 14 - 0.2 },
 

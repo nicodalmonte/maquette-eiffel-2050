@@ -214,13 +214,6 @@ export const livingLabRoom = {
   hotspotPos: { x: 15.3, y: 13.8, z: -17.75 },   // reprend l'emplacement de l'ancienne salle de cours
   kicker: "Bâtiment Eiffel · Salle de cours (Living Lab) · Scénario 2050",
   title: "Salle de cours — Living Lab du double cursus CS × AgroParisTech",
-  legend: [
-    { color: "#16a34a", label: "Tours aéroponiques" },
-    { color: "#0d9488", label: "Banc & bio-matériaux" },
-    { color: "#d97706", label: "Mur pédagogique" },
-    { color: "#2f9be0", label: "Étudiants du double cursus" },
-    { color: "#64748b", label: "Façade vitrée & jardin" }
-  ],
   camPos: { x: 0 + 8.6, y: 6.8, z: 30 + 11.6 },
   lookAt: { x: 0 - 1.8, y: 1.1, z: 30 - 2.6 },
 

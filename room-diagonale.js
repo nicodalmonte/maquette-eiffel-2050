@@ -17,13 +17,6 @@ export const diagonaleRoom = {
   hotspotPos: { x: 15.3, y: 15.6, z: 16 },
   kicker: "Bâtiment Eiffel · Nef Centrale Bioclimatique · Scénario 2050",
   title: "La Diagonale Eiffel — îlots climatiques plutôt que chauffer la nef",
-  legend: [
-    { color: "#8b5cf6", label: "Matière, Langues & Soucoupe" },
-    { color: "#2f9be0", label: "Couloir Diagonale & Travail" },
-    { color: "#22b378", label: "Cafétéria & Restauration" },
-    { color: "#f0a63e", label: "Espace Détente" },
-    { color: "#0ea5e9", label: "Îlot de fraîcheur réversible" }
-  ],
   camPos: { x: 15.3 - 4.5, y: 10.2, z: 14 + 23.0 },
   lookAt: { x: 15.3 - 4.0, y: 2.6, z: 14 - 2.0 },
 

@@ -615,14 +615,6 @@ export const sousSolRoom = {
   hotspotPos: { x: -15.3, y: 14.6, z: -17.75 },
   kicker: "Bâtiment Eiffel · Niveau -1 (Résilience) · Secteur B · Scénario 2050",
   title: "Abri de résilience — secteur B sur 4 · 4 000 places au total",
-  legend: [
-    { color: "#22b378", label: "Vivres & eau" },
-    { color: "#ef4444", label: "Santé & premiers secours" },
-    { color: "#f0a63e", label: "Énergie autonome" },
-    { color: "#38bdf8", label: "Air, climat & salle fraîche" },
-    { color: "#a78bfa", label: "Communication & IA hors-ligne" },
-    { color: "#facc15", label: "Aules & amphithéâtre" }
-  ],
   camPos: { x: -15.3 + 19 + 33, y: 42.0, z: -17.75 + 12 + 47 },
   lookAt: { x: -15.3 + 19, y: 0.0, z: -17.75 + 11 },
 

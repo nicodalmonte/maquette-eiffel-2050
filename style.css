@@ -28,10 +28,7 @@ h1 { font-family: 'Space Grotesk', sans-serif; margin: 0; font-weight: 700; }
 }
 .topbar .titles { display: flex; flex-direction: column; gap: 2px; }
 .kicker { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--text-faint); text-transform: uppercase; letter-spacing: 0.5px; }
-.topbar h1 { font-size: 18px; color: var(--text); }
-.legend { display: flex; gap: 14px; flex-wrap: wrap; }
-.legend-item { display: flex; align-items: center; gap: 6px; font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; color: var(--text-muted); }
-.legend-swatch { width: 10px; height: 10px; border-radius: 2px; }
+.topbar h1 { font-size: 18px; color: var(--text); line-height: 1.25; }
 
 .actions { display: flex; gap: 8px; }
 .btn {
@@ -53,18 +50,26 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; }
   border-radius: 6px; pointer-events: none; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
 }
 
+/* La hauteur de la barre supérieure est mesurée en direct par main.js
+   (--topbar-h) : la fiche se place toujours dessous, jamais en dessous d'elle,
+   et défile au lieu de dépasser le bas de l'écran. */
 .detail {
-  position: absolute; top: 76px; right: 18px; width: 320px; max-width: calc(100% - 36px); z-index: 10;
+  position: absolute; top: calc(var(--topbar-h, 62px) + 14px); right: 18px;
+  width: 340px; max-width: calc(100% - 36px); z-index: 10;
+  max-height: calc(100vh - var(--topbar-h, 62px) - 34px);
+  overflow-y: auto; overscroll-behavior: contain;
   background: var(--panel); border: 1px solid var(--edge); border-radius: 10px; padding: 18px;
   backdrop-filter: blur(8px); box-shadow: 0 8px 24px rgba(30,60,90,.12);
   display: none;
 }
+.detail::-webkit-scrollbar { width: 8px; }
+.detail::-webkit-scrollbar-thumb { background: #c3d4e2; border-radius: 999px; }
 .detail .placeholder { color: var(--text-faint); font-size: 13px; margin: 0; }
 .detail .tag { font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; margin-bottom: 6px; text-transform: uppercase; }
-.detail h3 { font-family: 'Space Grotesk', sans-serif; font-size: 16px; margin: 0 0 8px; color: var(--text); }
-.detail p.desc { color: var(--text-muted); font-size: 13px; margin: 0 0 10px; line-height: 1.45; }
+.detail h3 { font-family: 'Space Grotesk', sans-serif; font-size: 17px; margin: 0 0 8px; color: var(--text); }
+.detail p.desc { color: var(--text-muted); font-size: 13.5px; margin: 0 0 10px; line-height: 1.5; }
 .detail ul { margin: 0; padding-left: 0; list-style: none; }
-.detail li { font-size: 12px; color: var(--text-muted); padding-left: 14px; position: relative; margin-bottom: 6px; line-height: 1.4; }
-.detail li::before { content: ""; position: absolute; left: 0; top: 6px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent, var(--text-faint)); }
+.detail li { font-size: 12.5px; color: var(--text-muted); padding-left: 14px; position: relative; margin-bottom: 7px; line-height: 1.45; }
+.detail li::before { content: ""; position: absolute; left: 0; top: 7px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent, var(--text-faint)); }
 
 .cache { display: none !important; }

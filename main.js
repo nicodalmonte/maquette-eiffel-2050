@@ -18,11 +18,22 @@ rooms.forEach(r => Object.assign(content, r.content));
 const stage = document.getElementById('stage');
 const topbarKicker = document.getElementById('topbar-kicker');
 const topbarTitle = document.getElementById('topbar-title');
-const legendContainer = document.getElementById('legend-container');
 const backCampusBtn = document.getElementById('back-campus-btn');
 const resetCamBtn = document.getElementById('reset-cam-btn');
 const detailPanel = document.getElementById('detail-panel');
 const instructionsText = document.getElementById('instructions-text');
+
+// La barre supérieure peut grandir (titre long, écran étroit, polices chargées
+// en différé). On mesure sa hauteur réelle et on la publie en variable CSS :
+// le panneau de description se place toujours en dessous, jamais caché par elle.
+const topbarEl = document.querySelector('.topbar');
+function syncTopbarHeight() {
+  document.documentElement.style.setProperty('--topbar-h', topbarEl.offsetHeight + 'px');
+}
+syncTopbarHeight();
+window.addEventListener('resize', syncTopbarHeight);
+window.addEventListener('load', syncTopbarHeight);
+if (window.ResizeObserver) new ResizeObserver(syncTopbarHeight).observe(topbarEl);
 
 // ============ SCÈNE, CAMÉRA & LUMIÈRES ============
 const renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -154,9 +165,7 @@ function enterRoom(room) {
 
   topbarKicker.textContent = room.kicker;
   topbarTitle.textContent = room.title;
-  legendContainer.innerHTML = room.legend.map(
-    l => `<div class="legend-item"><span class="legend-swatch" style="background:${l.color}"></span>${l.label}</div>`
-  ).join('');
+  syncTopbarHeight();
   backCampusBtn.classList.remove('cache');
   detailPanel.style.display = 'block';
   detailPanel.innerHTML = '<p class="placeholder">Cliquez sur un élément de la pièce pour inspecter sa configuration.</p>';
@@ -179,7 +188,7 @@ function leaveRoom() {
 
   topbarKicker.textContent = "CentraleSupélec · Campus Paris-Saclay";
   topbarTitle.textContent = "Bâtiment Gustave Eiffel — Vue générale";
-  legendContainer.innerHTML = `<div class="legend-item"><span class="legend-swatch" style="background:#0284c7"></span>Points d'accès intérieurs (6 espaces)</div>`;
+  syncTopbarHeight();
   backCampusBtn.classList.add('cache');
   detailPanel.style.display = 'none';
   instructionsText.textContent = "Cliquez sur un point bleu pour entrer dans un espace · Glissez pour orbiter";
@@ -214,6 +223,7 @@ function setSelected(mesh) {
 function showDetail(id) {
   const d = content[id];
   if (!d) return;
+  detailPanel.scrollTop = 0;
   detailPanel.innerHTML = `<div class="tag" style="color:${d.accent}">${d.tag}</div><h3>${d.title}</h3><p class="desc">${d.desc}</p><ul style="--accent:${d.accent}">${d.items.map(i => `<li style="--accent:${d.accent}">${i}</li>`).join('')}</ul>`;
 }
 

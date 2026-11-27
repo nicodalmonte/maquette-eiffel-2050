@@ -389,13 +389,6 @@ export const dataCenterRoom = {
   hotspotPos: { x: -4.5, y: 6.8, z: -30 },
   kicker: "Bâtiment Eiffel · Niveau -2 (Calcul) · Exploitation automatique · Scénario 2050",
   title: "Centre de données souverain — une salle sans personnel",
-  legend: [
-    { color: "#3aa8ff", label: "Baies & allée froide" },
-    { color: "#f0a63e", label: "Portiques robotisés" },
-    { color: "#2dd4bf", label: "Bacs à immersion" },
-    { color: "#ef6b3a", label: "Chaleur & électricité" },
-    { color: "#a78bfa", label: "Souveraineté & archive" }
-  ],
   camPos: { x: 0 + 19.5, y: 14.0, z: -17.75 + 23.5 },
   lookAt: { x: 0 - 0.4, y: 0.8, z: -17.75 - 0.4 },
 

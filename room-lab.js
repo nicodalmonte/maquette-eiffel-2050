@@ -741,14 +741,6 @@ export const labRoom = {
   hotspotPos: { x: -15.3, y: 12.2, z: 16 },
   kicker: "Bâtiment Eiffel · Bloc Ouest (Laboratoires) · Scénario 2050",
   title: "Centre de contrôle — la salle supervise, l'IA pilote",
-  legend: [
-    { color: "#8b5cf6", label: "Tête de réseau & liaison" },
-    { color: "#2f9be0", label: "Supervision & usagers" },
-    { color: "#22b378", label: "Pilotage automatique" },
-    { color: "#ef6b3a", label: "Boucle chaude (hiver : chauffage)" },
-    { color: "#22b8d9", label: "Boucle froide (canicule)" },
-    { color: "#f0a63e", label: "Acoustique" }
-  ],
   camPos: { x: -15.3 + 10.6, y: 7.8, z: 14 + 12.2 },
   lookAt: { x: -15.3 + 0.2, y: 1.6, z: 14 - 0.6 },
 
