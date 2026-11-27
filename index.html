@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bâtiment Gustave Eiffel — CentraleSupélec | Maquette Interactive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="titles">
+      <div class="kicker" id="topbar-kicker">CentraleSupélec · Campus Paris-Saclay</div>
+      <h1 id="topbar-title">Bâtiment Gustave Eiffel — Vue générale</h1>
+    </div>
+
+    <div class="legend" id="legend-container">
+      <div class="legend-item"><span class="legend-swatch" style="background:#0284c7"></span>Points d'accès intérieurs (6 espaces)</div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary cache" id="back-campus-btn">&larr; Vue d'ensemble</button>
+      <button class="btn" id="reset-cam-btn">Recentrer la vue</button>
+    </div>
+  </div>
+
+  <div class="stage" id="stage">
+    <div class="instructions" id="instructions-text">Cliquez sur un point bleu pour entrer dans un espace · Glissez pour orbiter</div>
+    <div class="detail" id="detail-panel">
+      <p class="placeholder">Cliquez sur un élément de la pièce pour inspecter sa configuration.</p>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
