@@ -167,9 +167,9 @@ function enterRoom(room) {
   topbarTitle.textContent = room.title;
   syncTopbarHeight();
   backCampusBtn.classList.remove('cache');
-  detailPanel.style.display = 'block';
-  detailPanel.innerHTML = '<p class="placeholder">Cliquez sur un élément de la pièce pour inspecter sa configuration.</p>';
-  instructionsText.textContent = "Glissez pour tourner à 360° · molette pour zoomer · cliquez sur un élément pour les détails";
+  detailPanel.style.display = 'flex';
+  detailPanel.innerHTML = INVITE;
+  instructionsText.textContent = "Glissez pour tourner · molette pour zoomer · cliquez un élément pour sa fiche, ailleurs pour la refermer";
 
   animateTo(
     new THREE.Vector3(room.camPos.x, room.camPos.y, room.camPos.z),
@@ -220,12 +220,31 @@ function setSelected(mesh) {
   }
 }
 
+const INVITE = '<div class="detail-body"><p class="placeholder">Cliquez sur un élément de la pièce pour inspecter sa configuration.</p></div>';
+
+// Referme la fiche : on revient à l'invite et l'élément cesse d'être surligné.
+function clearDetail() {
+  setSelected(null);
+  detailPanel.innerHTML = INVITE;
+}
+
 function showDetail(id) {
   const d = content[id];
   if (!d) return;
-  detailPanel.scrollTop = 0;
-  detailPanel.innerHTML = `<div class="tag" style="color:${d.accent}">${d.tag}</div><h3>${d.title}</h3><p class="desc">${d.desc}</p><ul style="--accent:${d.accent}">${d.items.map(i => `<li style="--accent:${d.accent}">${i}</li>`).join('')}</ul>`;
+  detailPanel.innerHTML = `<button class="detail-close" type="button" aria-label="Fermer la fiche" title="Fermer">&times;</button>` +
+    `<div class="detail-body"><div class="tag" style="color:${d.accent}">${d.tag}</div><h3>${d.title}</h3><p class="desc">${d.desc}</p>` +
+    `<ul style="--accent:${d.accent}">${d.items.map(i => `<li style="--accent:${d.accent}">${i}</li>`).join('')}</ul></div>`;
 }
+
+// La croix de fermeture est recréée à chaque fiche : on écoute le panneau.
+detailPanel.addEventListener('click', (e) => {
+  if (e.target.closest('.detail-close')) clearDetail();
+});
+
+// Échap referme la fiche ouverte (sans quitter la salle).
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && isInside && selectedMesh) clearDetail();
+});
 
 renderer.domElement.addEventListener('pointerdown', (e) => { downPos = { x: e.clientX, y: e.clientY }; });
 renderer.domElement.addEventListener('pointerup', (e) => {
@@ -245,11 +264,14 @@ renderer.domElement.addEventListener('pointerup', (e) => {
   }
 
   const hits = raycaster.intersectObjects(pickables, false).filter(h => isObjectVisible(h.object));
-  if (hits.length > 0) {
-    const mesh = hits[0].object;
-    setSelected(mesh);
-    showDetail(mesh.userData.itemId);
-  }
+  if (hits.length === 0) { clearDetail(); return; }   // clic dans le vide : on referme
+
+  const mesh = hits[0].object;
+  const id = mesh.userData.itemId;
+  // Deuxième clic sur le même élément : on referme aussi.
+  if (selectedMesh && selectedMesh.userData.itemId === id) { clearDetail(); return; }
+  setSelected(mesh);
+  showDetail(id);
 });
 
 renderer.domElement.addEventListener('mousemove', (e) => {

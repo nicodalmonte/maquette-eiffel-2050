@@ -57,15 +57,26 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; }
   position: absolute; top: calc(var(--topbar-h, 62px) + 14px); right: 18px;
   width: 340px; max-width: calc(100% - 36px); z-index: 10;
   max-height: calc(100vh - var(--topbar-h, 62px) - 34px);
-  overflow-y: auto; overscroll-behavior: contain;
-  background: var(--panel); border: 1px solid var(--edge); border-radius: 10px; padding: 18px;
+  background: var(--panel); border: 1px solid var(--edge); border-radius: 10px;
   backdrop-filter: blur(8px); box-shadow: 0 8px 24px rgba(30,60,90,.12);
+  overflow: hidden; flex-direction: column;
   display: none;
 }
-.detail::-webkit-scrollbar { width: 8px; }
-.detail::-webkit-scrollbar-thumb { background: #c3d4e2; border-radius: 999px; }
+/* Seul le corps défile : la croix de fermeture reste visible en haut à droite. */
+.detail-body { padding: 18px; overflow-y: auto; overscroll-behavior: contain; }
+.detail-body::-webkit-scrollbar { width: 8px; }
+.detail-body::-webkit-scrollbar-thumb { background: #c3d4e2; border-radius: 999px; }
+.detail-close {
+  position: absolute; top: 9px; right: 9px; z-index: 2;
+  width: 26px; height: 26px; padding: 0; line-height: 1;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'IBM Plex Sans', sans-serif; font-size: 17px; color: var(--text-faint);
+  background: #fff; border: 1px solid var(--edge); border-radius: 50%;
+  cursor: pointer; transition: all 0.15s;
+}
+.detail-close:hover { color: var(--text); border-color: #9db6cb; background: #f1f6fa; }
 .detail .placeholder { color: var(--text-faint); font-size: 13px; margin: 0; }
-.detail .tag { font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; margin-bottom: 6px; text-transform: uppercase; }
+.detail .tag { font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; margin-bottom: 6px; padding-right: 26px; text-transform: uppercase; }
 .detail h3 { font-family: 'Space Grotesk', sans-serif; font-size: 17px; margin: 0 0 8px; color: var(--text); }
 .detail p.desc { color: var(--text-muted); font-size: 13.5px; margin: 0 0 10px; line-height: 1.5; }
 .detail ul { margin: 0; padding-left: 0; list-style: none; }
